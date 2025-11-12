@@ -1,0 +1,62 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Каталог товаров";
+}
+
+<div class="container">
+    <h2 class="text-center mb-4">Каталог товаров</h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <p class="text-center">Товары не найдены.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text">@product.Description</p>
+                            <p class="card-text">
+                                <strong>Цена:</strong> @product.Price.ToString("N2") ₽
+                            </p>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    <strong>Категория:</strong> @product.Category<br>
+                                    <strong>В наличии:</strong> @product.Stock шт.
+                                </small>
+                            </p>
+                            <div class="d-grid gap-2">
+                                <a href="@Url.Action("Details", "Product", new { id = product.Id })" class="btn btn-primary">
+                                    Подробнее
+                                </a>
+                                @if (product.Stock > 0)
+                                {
+                                    <form method="post" action="@Url.Action("AddToCart", "Cart")" class="d-inline">
+                                        <input type="hidden" name="productId" value="@product.Id" />
+                                        <input type="hidden" name="quantity" value="1" />
+                                        <button type="submit" class="btn btn-success w-100">В корзину</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-secondary w-100" disabled>Нет в наличии</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("Index", "Cart")" class="btn btn-primary">Корзина</a>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">На главную</a>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-center">Регистрация</h2>
+            </div>
+            <div class="card-body">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="form-group mb-3">
+                        <label for="login" class="form-label">Логин:</label>
+                        <input type="text" class="form-control" id="login" name="login" required 
+                               placeholder="Придумайте логин">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="password" class="form-label">Пароль:</label>
+                        <input type="password" class="form-control" id="password" name="password" required 
+                               placeholder="Придумайте пароль">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="confirmPassword" class="form-label">Подтвердите пароль:</label>
+                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required 
+                               placeholder="Повторите пароль">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="role" class="form-label">Роль:</label>
+                        <select class="form-control" id="role" name="role">
+                            <option value="User">Пользователь</option>
+                            <option value="Admin">Администратор</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">Зарегистрироваться</button>
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">Назад</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Система авторизации";
+}
+
+<div class="text-center">
+    @if (ViewData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @ViewData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (ViewData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @ViewData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(ViewData["UserLogin"] as string))
+    {
+        <div class="alert alert-info">
+            <h5>Вы авторизованы</h5>
+            <p><strong>Логин:</strong> @ViewData["UserLogin"]</p>
+            <p><strong>Роль:</strong> @ViewData["UserRole"]</p>
+            
+            <div class="mt-2">
+                <a href="@Url.Action("Index", "Product")" class="btn btn-primary">Каталог товаров</a>
+                <a href="@Url.Action("Index", "Cart")" class="btn btn-primary">Корзина</a>
+                <a href="@Url.Action("Logout")" class="btn btn-danger">Выйти</a>
+            </div>
+        </div>
+    }
+
+    @if (string.IsNullOrEmpty(ViewData["UserLogin"] as string))
+    {
+        <div class="row mt-5">
+            <div class="col-md-6 offset-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Выберите действие</h5>
+                        <p class="card-text">Для доступа к каталогу товаров необходимо войти в систему или зарегистрироваться</p>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="@Url.Action("SignIn")" class="btn btn-primary btn-lg">Войти в систему</a>
+                            <a href="@Url.Action("SignUp")" class="btn btn-success btn-lg">Зарегистрироваться</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
